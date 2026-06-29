@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>System Inbox - Alerts</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400&amp;family=JetBrains+Mono:wght@500;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#e3e0f8",
+                        "outline": "#889299",
+                        "tertiary-fixed-dim": "#00e0b7",
+                        "surface-container-low": "#1a1a2b",
+                        "on-secondary-fixed-variant": "#8c1520",
+                        "inverse-surface": "#e3e0f8",
+                        "secondary-container": "#901822",
+                        "on-secondary-fixed": "#410006",
+                        "tertiary-container": "#00cfa9",
+                        "on-primary-container": "#004e69",
+                        "secondary": "#ffb3b0",
+                        "surface-variant": "#333345",
+                        "surface": "#121222",
+                        "inverse-on-surface": "#2f2f40",
+                        "surface-bright": "#38374a",
+                        "on-primary-fixed-variant": "#004d67",
+                        "primary-fixed-dim": "#75d1ff",
+                        "error": "#ffb4ab",
+                        "primary-container": "#4fc3f7",
+                        "on-tertiary-container": "#005242",
+                        "on-surface-variant": "#bdc8d0",
+                        "surface-container-highest": "#333345",
+                        "error-container": "#93000a",
+                        "secondary-fixed-dim": "#ffb3b0",
+                        "tertiary-fixed": "#15ffd1",
+                        "surface-dim": "#121222",
+                        "on-background": "#e3e0f8",
+                        "outline-variant": "#3e484f",
+                        "on-tertiary-fixed-variant": "#005141",
+                        "background": "#121222",
+                        "on-error": "#690005",
+                        "primary": "#9adbff",
+                        "on-tertiary": "#00382c",
+                        "inverse-primary": "#006688",
+                        "on-error-container": "#ffdad6",
+                        "surface-container": "#1e1e2f",
+                        "surface-tint": "#75d1ff",
+                        "surface-container-high": "#29283a",
+                        "tertiary": "#00eec3",
+                        "on-secondary": "#68000f",
+                        "on-primary": "#003548",
+                        "on-primary-fixed": "#001e2b",
+                        "secondary-fixed": "#ffdad8",
+                        "on-tertiary-fixed": "#002019",
+                        "surface-container-lowest": "#0c0c1d",
+                        "on-secondary-container": "#ff9e9b",
+                        "primary-fixed": "#c2e8ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-margin": "20px",
+                        "gutter": "12px",
+                        "stack-gap": "16px",
+                        "inner-padding": "12px"
+                    },
+                    "fontFamily": {
+                        "system-header-lg": ["Space Grotesk"],
+                        "stat-value": ["JetBrains Mono"],
+                        "body-md": ["Geist"],
+                        "label-caps": ["JetBrains Mono"],
+                        "system-header-sm": ["Space Grotesk"],
+                        "system-header-lg-mobile": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "system-header-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "stat-value": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                        "system-header-sm": ["20px", {"lineHeight": "28px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "system-header-lg-mobile": ["26px", {"lineHeight": "32px", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Base styling overrides for thin icon aesthetic */
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Custom Keyframes for System Animations */
+        @keyframes scanline {
+            0% { transform: translateY(-100%); opacity: 0; }
+            50% { opacity: 0.1; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+        .animate-scan {
+            animation: scanline 4s linear infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 15px rgba(255, 180, 171, 0.2); }
+            50% { box-shadow: 0 0 30px rgba(255, 180, 171, 0.5); }
+        }
+        .animate-danger-pulse {
+            animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes ring-fill {
+            from { stroke-dasharray: 0 100; }
+            to { stroke-dasharray: 100 100; }
+        }
+        .animate-ring {
+            stroke-dasharray: 100 100;
+            animation: ring-fill 1.5s ease-out forwards;
+        }
+
+        @keyframes float-up {
+            0% { transform: translateY(10px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        .animate-stat-float {
+            animation: float-up 0.8s ease-out forwards 0.5s;
+            opacity: 0;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased overflow-x-hidden min-h-screen relative flex flex-col">
+<!-- Atmospheric Deep Space / Vignette Background -->
+<div class="fixed inset-0 pointer-events-none z-[-1]" style="background: radial-gradient(circle at 50% 30%, #1a1a2b 0%, #121222 70%);">
+<!-- Subtle scanline effect -->
+<div class="absolute inset-0 w-full h-[88px] bg-primary/5 blur-sm animate-scan pointer-events-none"></div>
+</div>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-container-margin py-inner-padding border-b border-primary/20 bg-surface/80 backdrop-blur-xl shadow-[0_4px_30px_rgba(0,0,0,0.1)]">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline/50 flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-outline text-[20px]">person</span>
+</div>
+</div>
+<h1 class="font-system-header-sm text-system-header-sm uppercase tracking-widest text-primary drop-shadow-[0_0_8px_rgba(117,209,255,0.5)]">
+            SYSTEM INTERFACE
+        </h1>
+<button class="text-outline hover:text-tertiary transition-colors duration-300 active:scale-95 transition-transform flex items-center justify-center">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</header>
+<!-- Main Content Canvas (Inbox Alert Feed) -->
+<main class="flex-grow pt-[88px] pb-[100px] px-container-margin flex flex-col space-y-stack-gap z-10 max-w-2xl mx-auto w-full">
+<!-- Context Header -->
+<div class="flex items-center gap-2 mb-2 opacity-60">
+<span class="material-symbols-outlined text-[16px]">mail</span>
+<span class="font-label-caps text-label-caps tracking-widest uppercase">Incoming Transmissions</span>
+</div>
+<!-- 3. Penalty Notification (Highest Urgency - Top) -->
+<div class="relative bg-error-container/10 backdrop-blur-xl border border-error/80 rounded-xl p-5 overflow-hidden animate-danger-pulse">
+<!-- Warning strip background effect -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-error/10 rounded-full blur-2xl -mr-10 -mt-10 pointer-events-none"></div>
+<div class="flex items-start gap-4 relative z-10">
+<div class="mt-1 flex-shrink-0 animate-pulse">
+<span class="material-symbols-outlined text-error text-[28px] drop-shadow-[0_0_5px_#ffb4ab]" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="flex flex-col gap-1">
+<h2 class="font-system-header-sm text-system-header-sm text-error uppercase tracking-wider drop-shadow-[0_0_2px_#ffb4ab]">
+                        Alert: Zone Violation
+                    </h2>
+<p class="font-body-md text-body-md text-on-surface opacity-90">
+                        Penalty Zone activated. Immediate stat debuffs applied. Survival protocols highly recommended.
+                    </p>
+</div>
+</div>
+</div>
+<!-- 1. Daily Quest Assignment (Actionable) -->
+<div class="bg-surface-variant/40 backdrop-blur-xl border border-primary-container/60 shadow-[0_0_25px_rgba(79,195,247,0.1)] rounded-xl overflow-hidden flex flex-col relative transition-all duration-300 hover:border-primary-container hover:shadow-[0_0_30px_rgba(79,195,247,0.2)]">
+<!-- Header bar -->
+<div class="bg-primary-container/10 border-b border-primary-container/30 py-2 px-4 flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-primary-container tracking-widest">System Message</span>
+<span class="material-symbols-outlined text-primary-container text-[16px]">info</span>
+</div>
+<div class="p-5 flex flex-col gap-4">
+<div class="flex flex-col gap-1">
+<h2 class="font-system-header-lg-mobile text-system-header-lg-mobile text-on-surface">
+                        Daily Quest has arrived.
+                    </h2>
+<p class="font-body-md text-body-md text-outline">
+                        Complete mandatory physical conditioning to avoid accumulation of penalty points.
+                    </p>
+</div>
+<!-- Stat requirement visualizer -->
+<div class="flex gap-2 mb-2">
+<div class="bg-surface/50 border border-outline/30 rounded px-2 py-1 flex items-center gap-2">
+<span class="font-label-caps text-label-caps text-outline">REQ:</span>
+<span class="font-stat-value text-stat-value text-[14px] text-on-surface">STR &gt; 10</span>
+</div>
+<div class="bg-surface/50 border border-outline/30 rounded px-2 py-1 flex items-center gap-2">
+<span class="font-label-caps text-label-caps text-outline">REWARD:</span>
+<span class="font-stat-value text-stat-value text-[14px] text-tertiary">50 XP</span>
+</div>
+</div>
+<button class="w-full py-3 bg-primary-container text-[#001e2b] font-label-caps text-label-caps font-bold text-center tracking-[0.15em] shadow-[0_0_10px_rgba(79,195,247,0.5)] active:scale-[0.98] transition-transform uppercase rounded-DEFAULT hover:brightness-110">
+                    Accept Protocol
+                </button>
+</div>
+</div>
+<!-- 2. Quest Complete Toast (Reward) -->
+<div class="bg-surface-container-high/60 backdrop-blur-md border border-tertiary/40 shadow-[0_4px_20px_rgba(0,238,195,0.1)] rounded-xl p-4 flex items-center justify-between relative overflow-hidden">
+<!-- Success glow -->
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-tertiary shadow-[0_0_10px_#00eec3]"></div>
+<div class="flex items-center gap-4 z-10">
+<!-- Glowing Ring Animation Container -->
+<div class="relative w-10 h-10 flex items-center justify-center">
+<svg class="absolute inset-0 w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<circle class="stroke-surface-bright" cx="18" cy="18" fill="none" r="16" stroke-width="2"></circle>
+<circle class="stroke-tertiary animate-ring drop-shadow-[0_0_3px_#00eec3]" cx="18" cy="18" fill="none" r="16" stroke-dasharray="0 100" stroke-linecap="round" stroke-width="2"></circle>
+</svg>
+<span class="material-symbols-outlined text-tertiary text-[20px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div class="flex flex-col">
+<span class="font-system-header-sm text-system-header-sm text-on-surface">
+                        Quest Cleared!
+                    </span>
+<span class="font-label-caps text-label-caps text-tertiary opacity-80">
+                        Objective finalized.
+                    </span>
+</div>
+</div>
+<!-- Small +1 Stat Animation -->
+<div class="animate-stat-float z-10 flex items-center gap-1 bg-tertiary/10 border border-tertiary/30 px-3 py-1.5 rounded-DEFAULT shadow-[0_0_8px_rgba(0,238,195,0.2)]">
+<span class="font-label-caps text-label-caps text-outline">STR</span>
+<span class="font-stat-value text-stat-value text-[16px] text-tertiary">+1</span>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl border-t border-primary/30 bg-surface-container-lowest/90 backdrop-blur-md shadow-[0_-10px_40px_rgba(79,195,247,0.15)] flex justify-around items-center h-20 px-4 pb-safe md:hidden">
+<!-- QUESTS (Inactive) -->
+<button class="flex flex-col items-center justify-center text-outline opacity-60 hover:opacity-100 transition-opacity active:scale-110 transition-all duration-200 gap-1 w-16">
+<span class="material-symbols-outlined text-[24px]">assignment</span>
+<span class="font-label-caps text-[10px] tracking-widest">QUESTS</span>
+</button>
+<!-- STATS (Inactive) -->
+<button class="flex flex-col items-center justify-center text-outline opacity-60 hover:opacity-100 transition-opacity active:scale-110 transition-all duration-200 gap-1 w-16">
+<span class="material-symbols-outlined text-[24px]">equalizer</span>
+<span class="font-label-caps text-[10px] tracking-widest">STATS</span>
+</button>
+<!-- SKILLS (Inactive) -->
+<button class="flex flex-col items-center justify-center text-outline opacity-60 hover:opacity-100 transition-opacity active:scale-110 transition-all duration-200 gap-1 w-16">
+<span class="material-symbols-outlined text-[24px]">bolt</span>
+<span class="font-label-caps text-[10px] tracking-widest">SKILLS</span>
+</button>
+<!-- INBOX (Active) -->
+<button class="flex flex-col items-center justify-center text-primary font-bold drop-shadow-[0_0_5px_#4fc3f7] active:scale-110 transition-all duration-200 gap-1 w-16">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">mail</span>
+<span class="font-label-caps text-[10px] tracking-widest text-primary">INBOX</span>
+</button>
+</nav>
+<!-- Desktop Navigation Cluster (Hidden on mobile per rules) -->
+<div class="hidden md:flex fixed top-0 right-container-margin h-full items-center z-40 pointer-events-none">
+<!-- Empty placeholder for desktop layout logic compliance -->
+</div>
+</body></html>
